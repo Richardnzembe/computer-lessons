@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 2 Lesson 1 quiz - Introduction to Microsoft Word | Dalswin Institute</title>
+<style>
+body{max-width:850px;margin:30px auto;padding:0 18px;color:#20342a;font:16px/1.6 Arial,sans-serif;background:#faf9f4}
+header{background:#0a4027;color:white;padding:28px;border-radius:16px}
+header small{letter-spacing:.12em;opacity:.8}
+header h1{margin:8px 0 4px;line-height:1.2}
+header p{margin:0;opacity:.85}
+article{background:white;border:1px solid #d9dfd8;border-radius:12px;padding:18px;margin:14px 0}
+article h2{font-size:1rem;margin:0 0 8px}
+label{display:block;margin:8px 0;cursor:pointer}
+.btn{background:#e3a321;border:0;border-radius:7px;padding:12px 18px;font-weight:bold;cursor:pointer;color:#20342a}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.why{color:#0a4027;font-size:.92rem;margin-top:8px}
+.ok{color:#0a6b3a}.bad{color:#a53b1f}
+#score{display:inline-block;margin-left:10px}
+footer{font-size:.8rem;color:#66756a;margin:24px 0 40px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <small>DALSWIN LIFE &amp; BUSINESS INSTITUTE &middot; CLASS 09 &middot; WEEK 2</small>
+  <h1>Lesson 1 &middot; Introduction to Microsoft Word</h1>
+  <p>10 questions &middot; 10 marks &middot; Suggested time: 10 minutes. Select one answer per question, submit and review the explanations.</p>
+</header>
+<main id="quiz"></main>
+<button class="btn" id="submit" onclick="grade()">Submit answers</button> <b id="score" aria-live="polite"></b>
+<footer>Dalswin Life &amp; Business Institute &middot; Week 2 &middot; Lesson 1 &middot; Target: 8/10</footer>
+<script>
+const Q=[
+  {q:"What is Microsoft Word mainly used for?",options:["Creating and editing text documents","Editing photographs","Browsing websites","Managing email folders"],answer:0,why:"Word is a word processor: it is designed for typing, editing, formatting and printing text documents."},
+  {q:"Which tab contains Bold, Italic and Underline?",options:["Insert","Home","Layout","Review"],answer:1,why:"The Home tab contains the Font group, including Bold, Italic, Underline and font size."},
+  {q:"What is the blinking vertical line in the document area called?",options:["The ribbon","The status bar","The insertion point","The title bar"],answer:2,why:"The insertion point, or cursor, shows where the next typed character will appear."},
+  {q:"Which command should you use to save a new document with a chosen name and folder?",options:["Save","Save As","Open","Print"],answer:1,why:"Save As lets you choose the file name, location and format for a new document or a copy."},
+  {q:"Which shortcut saves changes to the current Word document?",options:["Ctrl+P","Ctrl+S","Ctrl+N","Ctrl+O"],answer:1,why:"Ctrl+S saves the current document. Use it often while working."},
+  {q:"Which shortcut creates a new blank document?",options:["Ctrl+N","Ctrl+S","Ctrl+Z","Ctrl+X"],answer:0,why:"Ctrl+N opens a new blank document in Word."},
+  {q:"What does Ctrl+Z do?",options:["Undo the last action","Zoom the page","Save the document","Close Word"],answer:0,why:"Ctrl+Z reverses the most recent action. Ctrl+Y redoes it if needed."},
+  {q:"Which file extension is used by a standard Microsoft Word document?",options:[".xlsx",".pptx",".docx",".pdf"],answer:2,why:".docx is the standard editable Word document format. .pdf is a fixed-layout copy."},
+  {q:"What does the Ribbon contain?",options:["Only the document text","Commands organised into tabs and groups","A list of saved files","The printer settings only"],answer:1,why:"The Ribbon groups commands by purpose under tabs such as Home, Insert, Layout and Review."},
+  {q:"You have unsaved changes and need to close Word. What should you do first?",options:["Turn off the monitor","Save the document","Delete the file","Press Ctrl+P"],answer:1,why:"Save your work before closing. Word may also ask whether to save, but you should not rely on that prompt."}
+];
+const root=document.getElementById('quiz');
+Q.forEach((item,i)=>{
+  const a=document.createElement('article');
+  a.id='q'+i;
+  const opts=item.options.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${o}</label>`).join('');
+  a.innerHTML=`<h2>${i+1}. ${item.q}</h2>${opts}<div class="why" id="why${i}"></div>`;
+  root.appendChild(a);
+});
+function grade(){
+  let score=0, unanswered=0;
+  Q.forEach((item,i)=>{
+    const chosen=document.querySelector(`input[name="q${i}"]:checked`);
+    const box=document.getElementById('why'+i);
+    if(!chosen){unanswered++;box.innerHTML='<span class="bad">No answer selected.</span>';return;}
+    const val=Number(chosen.value);
+    if(val===item.answer){score++;box.innerHTML='<span class="ok">Correct.</span> '+item.why;}
+    else{box.innerHTML=`<span class="bad">Incorrect. The answer is ${String.fromCharCode(65+item.answer)}.</span> ${item.why}`;}
+  });
+  document.getElementById('score').textContent=`Score: ${score}/10${unanswered?` · ${unanswered} unanswered`:''}`;
+  document.getElementById('submit').textContent=score>=8?'Great work — retry or move on':'Review the explanations and retry';
+}
+</script>
+</body>
+</html>

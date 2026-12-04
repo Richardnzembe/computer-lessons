@@ -1,0 +1,12 @@
+window.QUIZ_QUESTIONS = [
+  { q: "What is Microsoft Word mainly used for?", options: ["Creating and editing text documents", "Editing photographs", "Browsing websites", "Managing email folders"], answer: 0, why: "Word is a word processor: it is designed for typing, editing, formatting and printing text documents." },
+  { q: "Which tab contains Bold, Italic and Underline?", options: ["Insert", "Home", "Layout", "Review"], answer: 1, why: "The Home tab contains the Font group, including Bold, Italic, Underline and font size." },
+  { q: "What is the blinking vertical line in the document area called?", options: ["The ribbon", "The status bar", "The insertion point", "The title bar"], answer: 2, why: "The insertion point, or cursor, shows where the next typed character will appear." },
+  { q: "Which command should you use to save a new document with a chosen name and folder?", options: ["Save", "Save As", "Open", "Print"], answer: 1, why: "Save As lets you choose the file name, location and format for a new document or a copy." },
+  { q: "Which shortcut saves changes to the current Word document?", options: ["Ctrl+P", "Ctrl+S", "Ctrl+N", "Ctrl+O"], answer: 1, why: "Ctrl+S saves the current document. Use it often while working." },
+  { q: "Which shortcut creates a new blank document?", options: ["Ctrl+N", "Ctrl+S", "Ctrl+Z", "Ctrl+X"], answer: 0, why: "Ctrl+N opens a new blank document in Word." },
+  { q: "What does Ctrl+Z do?", options: ["Undo the last action", "Zoom the page", "Save the document", "Close Word"], answer: 0, why: "Ctrl+Z reverses the most recent action. Ctrl+Y redoes it if needed." },
+  { q: "Which file extension is used by a standard Microsoft Word document?", options: [".xlsx", ".pptx", ".docx", ".pdf"], answer: 2, why: ".docx is the standard editable Word document format. .pdf is a fixed-layout copy." },
+  { q: "What does the Ribbon contain?", options: ["Only the document text", "Commands organised into tabs and groups", "A list of saved files", "The printer settings only"], answer: 1, why: "The Ribbon groups commands by purpose under tabs such as Home, Insert, Layout and Review." },
+  { q: "You have unsaved changes and need to close Word. What should you do first?", options: ["Turn off the monitor", "Save the document", "Delete the file", "Press Ctrl+P"], answer: 1, why: "Save your work before closing. Word may also ask whether to save, but you should not rely on that prompt." }
+];

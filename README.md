@@ -2,11 +2,11 @@
 
 A ready-to-publish lesson website for **Class 09** at **Dalswin Life & Business Institute**.
 
-The first release is **Week 1 · Lessons 1–4: Computer Fundamentals**. The available lessons include reading material, teaching slides, interactive practice, self-marking quizzes, workplace assignments and teacher guides.
+The available materials now cover **Week 1 · Lessons 1–5: Computer Fundamentals** and **Week 2 · Lesson 1: Introduction to Microsoft Word**. Each lesson includes reading material, teaching slides, interactive practice, a self-marking quiz, a workplace assignment and a teacher guide.
 
-Everything is plain HTML, CSS and JavaScript. There is no build step and no server required, so it works on GitHub Pages (or any static host) exactly as it is.
+Everything is plain HTML, CSS and JavaScript. There is no build step for the website and no server required, so it works on GitHub Pages (or any static host) exactly as it is.
 
-**Live site:** <https://richardnzembe.github.io/computer-lessons/>
+**Live site:** <https://clw-104.dlife.online/>
 **Repository:** <https://github.com/Richardnzembe/computer-lessons>
 
 ---
@@ -17,10 +17,13 @@ Everything is plain HTML, CSS and JavaScript. There is no build step and no serv
 computer-lessons-site/
 ├── index.html                     ← course home (start here)
 ├── week-01/
-│   └── lesson-01/
+│   ├── lesson-01/ … lesson-05/    ← five foundation lessons
+│   └── …
+├── week-02/
+│   └── lesson-01/                 ← Introduction to Microsoft Word
 │       ├── index.html             ← lesson overview + progress
 │       ├── reading.html           ← full reading material
-│       ├── slides.html            ← 20-slide presentation
+│       ├── slides.html            ← 12-slide presentation
 │       ├── practice.html          ← 3 interactive activities
 │       ├── quiz.html              ← 10-question self-marking quiz
 │       ├── assignment.html        ← printable brief + rubric
@@ -29,10 +32,15 @@ computer-lessons-site/
 │   ├── css/style.css              ← all styling
 │   ├── js/app.js                  ← navigation + progress tracking
 │   ├── js/slides.js               ← slide deck controls
-│   ├── js/quiz.js                 ← quiz engine + questions
-│   ├── js/practice.js             ← practice activities
+│   ├── js/quiz.js                 ← shared quiz engine
+│   ├── js/quiz-w2l1.js            ← Week 2 quiz questions
+│   ├── js/practice.js             ← shared practice engine
+│   ├── js/practice-w2l1.js        ← Week 2 practice activities
 │   ├── img/                       ← generated photos, logo, favicon
-│   └── docs/course-brochure.pdf   ← original course brochure
+│   └── docs/                      ← course brochure, print PDFs and offline quiz files
+├── classroom/index.html           ← Classroom upload hub
+├── dalswin-computer-lessons-offline.zip ← downloadable offline copy
+├── build-offline-zip.py           ← rebuilds the offline ZIP
 ├── README.md
 └── .nojekyll
 ```
@@ -69,7 +77,7 @@ The dialog is automatically hidden when printing, so it never appears in PDFs.
 4. On the slides page, use the **← →** arrow keys (or space) to move. Press **N** for presenter notes and **F** for fullscreen.
 5. To stop presenting, press **Esc**.
 
-The site works offline. The only external request is for the Google fonts; if there is no internet, the built-in fallback fonts are used.
+The site works offline. The only external request is for the Google fonts; if there is no internet, the built-in fallback fonts are used. You can also download the complete site as a ZIP from the **Download for offline use** button on the course home page.
 
 ---
 
@@ -129,14 +137,15 @@ Send learners the live address, or link it from the student portal. On a phone, 
 
 The structure is designed to grow:
 
-1. Duplicate the folder `week-01/lesson-01` and rename it, for example `week-01/lesson-02`.
+1. Duplicate an existing lesson folder (for example `week-02/lesson-01`) and rename it, for example `week-02/lesson-02`.
 2. Edit the text in the new HTML pages. Keep the same file names so the tabs and links continue to work.
-3. Update `assets/js/quiz.js` with the new questions (the quiz data is at the top of the file).
-4. Update `assets/js/practice.js` with new practice items.
+3. Copy `assets/js/quiz-w2l1.js` and `assets/js/practice-w2l1.js` to matching new files (for example `quiz-w2l2.js` and `practice-w2l2.js`), replace the questions and activities, and update the `<script>` tags in the new quiz and practice pages.
+4. Set a unique progress key on every page in the suite, for example `data-lesson-progress="w2l2"`. The quiz and practice engines read this key, so each lesson keeps its own progress and best score.
 5. Add the new lesson to:
-   - `index.html` (the Week 1 day list), and
-   - the `lesson-tabs` navigation in every lesson page.
-6. **Important:** each lesson currently uses the same progress storage key (`dalswin.cwl.w1l1.v1`). For Lesson 2, change that key in `assets/js/app.js`, `assets/js/practice.js` and `assets/js/quiz.js` (search for `w1l1`) so progress is tracked separately.
+   - `index.html` (the week card and lesson list),
+   - the `site-nav` in every page, and
+   - the `lesson-tabs` navigation in the lesson pages.
+6. Add any print sources and PDFs under `assets/docs/class-09/`, then rebuild `dalswin-computer-lessons-offline.zip` so the offline copy stays current.
 
 ---
 
@@ -144,12 +153,12 @@ The structure is designed to grow:
 
 | To change… | Edit this |
 |---|---|
-| Reading text | `week-01/lesson-01/reading.html` |
-| Slide text or notes | `week-01/lesson-01/slides.html` (`data-notes` holds presenter notes) |
-| Quiz questions and answers | `assets/js/quiz.js` — the `QUESTIONS` list at the top |
-| Practice activities | `assets/js/practice.js` — the `DATA` object at the top |
-| Assignment and rubric | `week-01/lesson-01/assignment.html` |
-| Teacher plan / answer keys | `week-01/lesson-01/teacher.html` |
+| Reading text | `week-02/lesson-01/reading.html` |
+| Slide text or notes | `week-02/lesson-01/slides.html` (`data-notes` holds presenter notes) |
+| Quiz questions and answers | `assets/js/quiz-w2l1.js` — the `QUIZ_QUESTIONS` list |
+| Practice activities | `assets/js/practice-w2l1.js` — the `PRACTICE_DATA` object |
+| Assignment and rubric | `week-02/lesson-01/assignment.html` |
+| Teacher plan / answer keys | `week-02/lesson-01/teacher.html` |
 | Classroom and certificate links | `assets/js/app.js` — `CLASSROOM_URL` and `CERT_URL` |
 | Popup wording or repeat interval | `assets/js/app.js` — the promo block and `PROMO_SNOOZE_DAYS` |
 | Colours and fonts | the `:root` block at the top of `assets/css/style.css` |
@@ -162,9 +171,10 @@ Brand colours used throughout: forest green `#0A4027`, gold `#F2A91C`, warm crea
 ## 5. Printing and offline use
 
 - **Assignment brief:** open `assignment.html` and click **Print brief** (or Ctrl/Cmd + P). Navigation and buttons are hidden automatically.
-- **Slides:** Ctrl/Cmd + P prints all 20 slides, one per page.
+- **Slides:** Ctrl/Cmd + P prints all slides in the deck, one per page.
 - **Reading:** Ctrl/Cmd + P prints a clean article without the table of contents.
-- **No internet in class?** Print the reading, slides and assignment beforehand. The quiz and practice lab need the browser's JavaScript, but reloading offline still works once the page has been opened.
+- **No internet in class?** Download `dalswin-computer-lessons-offline.zip` from the course home page, unzip it and open `index.html`. Every lesson, PDF and offline quiz is included. Alternatively, print the reading, slides and assignment beforehand. The quiz and practice lab need the browser's JavaScript, but they run locally without a connection.
+- **Keeping the offline copy current:** run `python build-offline-zip.py` after changing lesson pages or resources. The script rebuilds the ZIP and adjusts the download button inside the offline copy so there are no broken self-links.
 - The classroom/certificate popup is hidden automatically when printing; it never appears in a PDF.
 
 ---

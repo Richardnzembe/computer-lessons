@@ -2,7 +2,7 @@
 
 A ready-to-publish lesson website for **Class 09** at **Dalswin Life & Business Institute**.
 
-The available materials now cover **Week 1 · Lessons 1–5: Computer Fundamentals** and **Week 2 · Lesson 1: Introduction to Microsoft Word**. Each lesson includes reading material, teaching slides, interactive practice, a self-marking quiz, a workplace assignment and a teacher guide.
+The available materials now cover **Week 1 · Lessons 1–5: Computer Fundamentals** and **Week 2 · Lessons 1–2: Microsoft Word** (document creation, then formatting, tables and page layout). Each lesson includes reading material, teaching slides, interactive practice, a self-marking quiz, a workplace assignment and a teacher guide.
 
 Everything is plain HTML, CSS and JavaScript. There is no build step for the website and no server required, so it works on GitHub Pages (or any static host) exactly as it is.
 
@@ -20,7 +20,8 @@ computer-lessons-site/
 │   ├── lesson-01/ … lesson-05/    ← five foundation lessons
 │   └── …
 ├── week-02/
-│   └── lesson-01/                 ← Introduction to Microsoft Word
+│   ├── lesson-01/                 ← Introduction to Microsoft Word
+│   └── lesson-02/                 ← Word formatting, tables & page layout
 │       ├── index.html             ← lesson overview + progress
 │       ├── reading.html           ← full reading material
 │       ├── slides.html            ← 12-slide presentation
@@ -33,9 +34,11 @@ computer-lessons-site/
 │   ├── js/app.js                  ← navigation + progress tracking
 │   ├── js/slides.js               ← slide deck controls
 │   ├── js/quiz.js                 ← shared quiz engine
-│   ├── js/quiz-w2l1.js            ← Week 2 quiz questions
+│   ├── js/quiz-w2l1.js            ← Week 2 Lesson 1 quiz questions
+│   ├── js/quiz-w2l2.js            ← Week 2 Lesson 2 quiz questions
 │   ├── js/practice.js             ← shared practice engine
-│   ├── js/practice-w2l1.js        ← Week 2 practice activities
+│   ├── js/practice-w2l1.js        ← Week 2 Lesson 1 practice activities
+│   ├── js/practice-w2l2.js        ← Week 2 Lesson 2 practice activities
 │   ├── img/                       ← generated photos, logo, favicon
 │   └── docs/                      ← course brochure, print PDFs and offline quiz files
 ├── classroom/index.html           ← Classroom upload hub
@@ -137,10 +140,10 @@ Send learners the live address, or link it from the student portal. On a phone, 
 
 The structure is designed to grow:
 
-1. Duplicate an existing lesson folder (for example `week-02/lesson-01`) and rename it, for example `week-02/lesson-02`.
+1. Duplicate an existing lesson folder (for example `week-02/lesson-02`) and rename it, for example `week-02/lesson-03`.
 2. Edit the text in the new HTML pages. Keep the same file names so the tabs and links continue to work.
-3. Copy `assets/js/quiz-w2l1.js` and `assets/js/practice-w2l1.js` to matching new files (for example `quiz-w2l2.js` and `practice-w2l2.js`), replace the questions and activities, and update the `<script>` tags in the new quiz and practice pages.
-4. Set a unique progress key on every page in the suite, for example `data-lesson-progress="w2l2"`. The quiz and practice engines read this key, so each lesson keeps its own progress and best score.
+3. Copy `assets/js/quiz-w2l2.js` and `assets/js/practice-w2l2.js` to matching new files (for example `quiz-w2l3.js` and `practice-w2l3.js`), replace the questions and activities, and update the `<script>` tags in the new quiz and practice pages.
+4. Set a unique progress key on every page in the suite, for example `data-lesson-progress="w2l3"`. The quiz and practice engines read this key, so each lesson keeps its own progress and best score.
 5. Add the new lesson to:
    - `index.html` (the week card and lesson list),
    - the `site-nav` in every page, and
@@ -153,12 +156,12 @@ The structure is designed to grow:
 
 | To change… | Edit this |
 |---|---|
-| Reading text | `week-02/lesson-01/reading.html` |
-| Slide text or notes | `week-02/lesson-01/slides.html` (`data-notes` holds presenter notes) |
-| Quiz questions and answers | `assets/js/quiz-w2l1.js` — the `QUIZ_QUESTIONS` list |
-| Practice activities | `assets/js/practice-w2l1.js` — the `PRACTICE_DATA` object |
-| Assignment and rubric | `week-02/lesson-01/assignment.html` |
-| Teacher plan / answer keys | `week-02/lesson-01/teacher.html` |
+| Reading text | `week-02/lesson-02/reading.html` |
+| Slide text or notes | `week-02/lesson-02/slides.html` (`data-notes` holds presenter notes) |
+| Quiz questions and answers | `assets/js/quiz-w2l2.js` — the `QUIZ_QUESTIONS` list |
+| Practice activities | `assets/js/practice-w2l2.js` — the `PRACTICE_DATA` object |
+| Assignment and rubric | `week-02/lesson-02/assignment.html` |
+| Teacher plan / answer keys | `week-02/lesson-02/teacher.html` |
 | Classroom and certificate links | `assets/js/app.js` — `CLASSROOM_URL` and `CERT_URL` |
 | Popup wording or repeat interval | `assets/js/app.js` — the promo block and `PROMO_SNOOZE_DAYS` |
 | Colours and fonts | the `:root` block at the top of `assets/css/style.css` |
